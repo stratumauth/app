@@ -6,7 +6,6 @@
     
     <string name="githubRepo" translatable="false">https://github.com/stratumauth/app</string>
     <string name="website" translatable="false">https://stratumauth.com</string>
-    <string name="buyMeACoffee" translatable="false">https://www.buymeacoffee.com/jamiemh</string>
     <string name="contactEmail" translatable="false">bpmu`dsAing/lf</string>
 
     <!-- 
@@ -56,8 +55,6 @@
     <string name="sortLock">Lock</string>
     <string name="sortUnlock">Unlock</string>
     <string name="aboutSummary">View about and license information</string>
-    <string name="supportDevelopment">Support development</string>
-    <string name="supportDevelopmentSummary">Support continued development and updates with Buy Me a Coffee</string>
     <string name="rate">Rate</string>
     <string name="rateSummary">Rate Stratum on the Google Play Store</string>
     <string name="viewGitHub">View on GitHub</string>
