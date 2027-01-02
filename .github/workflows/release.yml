@@ -9,6 +9,9 @@ env:
   CONFIGURATION: Release
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,6 +26,7 @@ jobs:
 
       - name: Run tests
         run: dotnet test --configuration "$CONFIGURATION" Stratum.Test/Stratum.Test.csproj
+
   build:
     name: build (${{ matrix.artifact }})
     runs-on: ubuntu-latest
@@ -93,11 +97,19 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
-      - name: Upload AAB as artifact
-        uses: actions/upload-artifact@v4
+  release:
+    runs-on: ubuntu-latest
+    needs: [test, build]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download APKs
+        uses: actions/download-artifact@v4
         with:
-          name: Stratum (AAB)
-          path: out/*.aab
+          pattern: apk-*
+          path: out
+          merge-multiple: true
 
       - name: Get changelog
         run: |
@@ -106,13 +118,14 @@ jobs:
           echo "CHANGELOG_PATH=$CHANGELOG_PATH" >> $GITHUB_ENV
 
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: |
             out/com.stratumauth.app-arm64-v8a.fdroid.apk
             out/com.stratumauth.app.apk
             out/com.stratumauth.app.fdroid.apk
             out/com.stratumauth.app.wearos.apk
+          fail_on_unmatched_files: true
           token: "${{ secrets.GH_TOKEN }}"
           discussion_category_name: "General"
           body_path: "${{ env.CHANGELOG_PATH }}"
@@ -120,7 +133,8 @@ jobs:
 
   fdroid:
     runs-on: ubuntu-26.04
-    needs: build 
+    needs: release
+    environment: fdroid
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -132,29 +146,34 @@ jobs:
           sudo apt-get -yqq install fdroidserver
 
       - name: Prepare config
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEYSTORE_KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASS }}
         run: |
-          echo "keystorepass: '${{ secrets.KEYSTORE_PASS }}'" >> "$GITHUB_WORKSPACE/fdroid/config.yml"
-          echo "keypass: '${{ secrets.KEYSTORE_KEY_PASS }}'" >> "$GITHUB_WORKSPACE/fdroid/config.yml"
-          echo "repo_keyalias: '${{ secrets.KEYSTORE_ALIAS }}'" >> "$GITHUB_WORKSPACE/fdroid/config.yml"
-          echo "${{ secrets.KEYSTORE }}" | base64 -d > "$GITHUB_WORKSPACE/fdroid/keystore.jks"
+          echo "keystorepass: '$KEYSTORE_PASS'" >> "$GITHUB_WORKSPACE/fdroid/config.yml"
+          echo "keypass: '$KEYSTORE_KEY_PASS'" >> "$GITHUB_WORKSPACE/fdroid/config.yml"
+          echo "repo_keyalias: '$KEYSTORE_ALIAS'" >> "$GITHUB_WORKSPACE/fdroid/config.yml"
+          echo "$KEYSTORE" | base64 -d > "$GITHUB_WORKSPACE/fdroid/keystore.jks"
           chmod 600 "$GITHUB_WORKSPACE/fdroid/config.yml"
 
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
           name: apk-android-fdroid
-      
+
       - name: Update repo
         run: |
           mkdir "$GITHUB_WORKSPACE/fdroid/repo"
           mv com.stratumauth.app.fdroid.apk "$GITHUB_WORKSPACE/fdroid/repo/com.stratumauth.app.apk"
-          
+
           pushd "$GITHUB_WORKSPACE/fdroid"
-          fdroid update 
+          fdroid update
           popd
 
       - name: Deploy with rsync
-        uses: burnett01/rsync-deployments@7.0.1
+        uses: burnett01/rsync-deployments@796cf0d5e4b535745ce49d7429f77cf39e25ef39 # 7.0.1
         with:
           switches: -avzr --delete
           path: "fdroid/repo"
