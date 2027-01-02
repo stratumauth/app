@@ -453,11 +453,13 @@ namespace Stratum.Droid.Activity
             searchView.ViewAttachedToWindow += delegate
             {
                 _authenticatorTouchHelperCallback.IsLocked = true;
+                _backPressCallback.Enabled = true;
             };
 
             searchView.ViewDetachedFromWindow += delegate
             {
                 _authenticatorTouchHelperCallback.IsLocked = ShouldLockReordering();
+                Toolbar.Post(UpdateBackpressIntercept);
             };
 
             var sortItem = menu.FindItem(Resource.Id.actionSort);
@@ -766,6 +768,7 @@ namespace Stratum.Droid.Activity
                 layoutParams.ScrollFlags = AppBarLayout.LayoutParams.ScrollFlagScroll;
             }
 
+            Toolbar.BackInvokedCallbackEnabled = false;
             ProgressIndicator.Visibility = ViewStates.Visible;
             
             _bottomAppBar = FindViewById<BottomAppBar>(Resource.Id.bottomAppBar);
