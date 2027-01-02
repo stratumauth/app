@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 import os
+import re
 import argparse
 import subprocess
 import shutil
@@ -78,6 +79,33 @@ def adjust_csproj(build_dir: str, args: argparse.Namespace):
     csproj.write(csproj_path, xml_declaration=True, encoding="utf-8")
 
 
+def replace_in_file(path: str, pattern: str, replacement: str):
+    with open(path, encoding="utf-8", newline="") as file:
+        content, count = re.subn(pattern, replacement, file.read())
+
+    if count != 1:
+        raise ValueError(f"Expected 1 match for '{pattern}' in {path}, found {count}")
+
+    with open(path, "w", encoding="utf-8", newline="") as file:
+        file.write(content)
+
+
+def apply_debug_suffix(build_dir: str, args: argparse.Namespace):
+    project_dir = os.path.join(build_dir, PROJECT_NAMES[args.project])
+
+    replace_in_file(
+        os.path.join(project_dir, "Properties", "AndroidManifest.xml"),
+        r'package="(.+?)"',
+        rf'package="\1.{args.debug_suffix}"',
+    )
+
+    replace_in_file(
+        os.path.join(project_dir, "Resources", "values", "strings.xml"),
+        r'(name="displayName".*)</string>',
+        rf"\1 ({args.debug_suffix})</string>",
+    )
+
+
 def build_project(build_dir: str, args: argparse.Namespace):
     framework = PROJECT_FRAMEWORKS[args.project]
 
@@ -119,6 +147,9 @@ def move_build_artifacts(args: argparse.Namespace, build_dir: str, output_dir: s
     for file in filter(lambda f: "Signed" in f and f[-3:] == args.package, files):
         artifact_path = os.path.join(artifact_dir, file)
         output_file = PACKAGE_NAME
+
+        if args.debug_suffix is not None:
+            output_file += "." + args.debug_suffix
 
         if args.runtime is not None:
             output_file += "-" + RUNTIME_IDENTIFIERS[args.runtime]
@@ -184,6 +215,12 @@ def get_args() -> argparse.Namespace:
         "--branch", type=str, help="Branch to build from (uses default if not set)"
     )
 
+    parser.add_argument(
+        "--debug-suffix",
+        type=str,
+        help="Suffix for the package and display names, so that the build can be installed alongside a release",
+    )
+
     signing = parser.add_argument_group("build signing")
     signing.add_argument(
         "--keystore",
@@ -198,6 +235,13 @@ def get_args() -> argparse.Namespace:
 
     if args.project == "wearos" and args.fdroid:
         raise ValueError("Cannot build Wear OS as F-Droid")
+
+    if args.debug_suffix is not None and not re.fullmatch(
+        r"[A-Za-z0-9_]+", args.debug_suffix
+    ):
+        raise ValueError(
+            "Debug suffix can only contain letters, numbers and underscores"
+        )
 
     if args.keystore is not None:
         if (
@@ -245,6 +289,10 @@ def main():
         subprocess.run(git_command, check=True)
 
         adjust_csproj(build_dir, args)
+
+        if args.debug_suffix is not None:
+            apply_debug_suffix(build_dir, args)
+
         build_project(build_dir, args)
         move_build_artifacts(args, build_dir, args.output)
 

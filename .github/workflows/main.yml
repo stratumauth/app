@@ -10,15 +10,74 @@ on:
   workflow_dispatch:
 
 env:
-  ANDROID_FRAMEWORK: net11.0-android37.0
-  WEAROS_FRAMEWORK: net11.0-android37.0
   CONFIGURATION: Release
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+permissions:
+  contents: read
 
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11'
+
+      - name: Run tests
+        run: dotnet test --configuration "$CONFIGURATION" --collect:"XPlat Code Coverage" --results-directory ./coverage Stratum.Test/Stratum.Test.csproj
+
+      - name: Generate coverage report
+        uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95 # v1.3.0
+        with:
+          filename: coverage/**/coverage.cobertura.xml
+          badge: true
+          format: markdown
+          output: both
+          thresholds: '60 80'
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: code-coverage-results.md
+
+  keystore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate test key
+        run: |
+          keytool -genkeypair -keystore test.jks -alias test \
+            -storepass android -keypass android -dname "CN=Stratum CI" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
+      - name: Upload test key
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-keystore
+          path: test.jks
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  build:
+    name: build (${{ matrix.artifact }})
+    runs-on: ubuntu-latest
+    needs: keystore
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - artifact: apk-android
+            args: android apk
+          - artifact: apk-android-fdroid
+            args: android apk --fdroid
+          - artifact: apk-wearos
+            args: wearos apk
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,45 +93,25 @@ jobs:
       - name: Install Android platform tools
         run: $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install platform-tools
 
-      - name: Restore NuGet packages
-        run: dotnet restore
-
-      - name: Run tests
-        run: dotnet test --configuration $CONFIGURATION --no-restore --collect:"XPlat Code Coverage" --results-directory ./coverage Stratum.Test/Stratum.Test.csproj
-
-      - name: Publish Android
-        run: |
-          REF=$(echo $GITHUB_SHA | cut -c -7)
-          sed -i "s|package=\"com.stratumauth.app\"|package=\"com.stratumauth.app.$REF\"|g" Stratum.Droid/Properties/AndroidManifest.xml
-          sed -i "s|<string name=\"displayName\" translatable=\"false\">Authenticator</string>|<string name=\"displayName\" translatable=\"false\">Authenticator ($REF)</string>|g" Stratum.Droid/Resources/values/strings.xml
-
-          dotnet publish -f:$ANDROID_FRAMEWORK -c:$CONFIGURATION --no-restore Stratum.Droid/Stratum.Droid.csproj
-          APK=$(find Stratum.Droid/bin/$CONFIGURATION/$ANDROID_FRAMEWORK/publish -name '*-Signed.apk')
-          mv $APK "com.stratumauth.app.$REF.apk"
-
-      - name: Publish Wear OS
-        run: |
-          REF=$(echo $GITHUB_SHA | cut -c -7)
-          sed -i "s|package=\"com.stratumauth.app\"|package=\"com.stratumauth.app.$REF\"|g" Stratum.WearOS/Properties/AndroidManifest.xml
-          sed -i "s|<string name=\"displayName\" translatable=\"false\">Authenticator</string>|<string name=\"displayName\" translatable=\"false\">Authenticator ($REF)</string>|g" Stratum.WearOS/Resources/values/strings.xml
-
-          dotnet publish -f:$WEAROS_FRAMEWORK -c:$CONFIGURATION --no-restore Stratum.WearOS/Stratum.WearOS.csproj
-          APK=$(find Stratum.WearOS/bin/$CONFIGURATION/$WEAROS_FRAMEWORK/publish -name '*-Signed.apk')
-          mv $APK "com.stratumauth.app.wearos.$REF.apk"
-
-      - name: Generate coverage report
-        uses: irongut/CodeCoverageSummary@v1.3.0
+      - name: Download test key
+        uses: actions/download-artifact@v4
         with:
-          filename: coverage/**/coverage.cobertura.xml
-          badge: true
-          format: markdown
-          output: both
-          thresholds: '60 80'
+          name: test-keystore
 
-      - name: Upload artifacts
+      - name: Build
+        run: |
+          python extra/build.py ${{ matrix.args }} \
+            --repo "$GITHUB_WORKSPACE" \
+            --debug-suffix "${GITHUB_SHA::7}" \
+            --keystore "$GITHUB_WORKSPACE/test.jks" \
+            --keystore-pass android \
+            --keystore-alias test \
+            --keystore-key-pass android
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Stratum
-          path: |
-            com.stratumauth.app*.apk
-            code-coverage-results.md
+          name: ${{ matrix.artifact }}
+          path: out/*
+          if-no-files-found: error
+          overwrite: true
