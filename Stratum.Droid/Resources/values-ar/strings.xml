@@ -44,8 +44,6 @@
     <string name="sortLock">قفل</string>
     <string name="sortUnlock">إلغاء القفل</string>
     <string name="aboutSummary">عرض المعلومات وترخيصها</string>
-    <string name="supportDevelopment">دعم التطوير</string>
-    <string name="supportDevelopmentSummary">دعم التطوير المستمر والتحديثات الجديدة للتطبيق عن طريق Buy Me a Coffee</string>
     <string name="rate">تقييم</string>
     <string name="rateSummary">تقييم تطبيق Stratum على متجر بلاي</string>
     <string name="viewGitHub">العرض في GitHub</string>

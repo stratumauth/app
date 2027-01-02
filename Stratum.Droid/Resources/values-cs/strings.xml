@@ -44,8 +44,6 @@
     <string name="sortLock">Zamknout</string>
     <string name="sortUnlock">Odemknout</string>
     <string name="aboutSummary">Zobrazit informace o licenci</string>
-    <string name="supportDevelopment">Podpořte vývoj</string>
-    <string name="supportDevelopmentSummary">Podpořte další vývoj a aktualizace nákupem pomocí Buy Me a Coffee</string>
     <string name="rate">Ohodnotit</string>
     <string name="rateSummary">Ohodnoťte Stratum v obchodě Google Play</string>
     <string name="viewGitHub">Zobrazit na GitHubu</string>

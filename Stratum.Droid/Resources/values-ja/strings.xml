@@ -44,8 +44,6 @@
     <string name="sortLock">ロック</string>
     <string name="sortUnlock">ロックを解除</string>
     <string name="aboutSummary">詳細とライセンス情報を表示する</string>
-    <string name="supportDevelopment">開発を支援する</string>
-    <string name="supportDevelopmentSummary">Buy Me a Coffeeで継続的な開発と更新をサポートする</string>
     <string name="rate">評価する</string>
     <string name="rateSummary">Google Play ストアで Stratum を評価する</string>
     <string name="viewGitHub">GitHubで表示</string>

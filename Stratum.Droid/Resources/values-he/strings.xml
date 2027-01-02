@@ -44,8 +44,6 @@
     <string name="sortLock">Lock</string>
     <string name="sortUnlock">Unlock</string>
     <string name="aboutSummary">צפה באודות ומידע רשיון</string>
-    <string name="supportDevelopment">תמיכה בפיתוח</string>
-    <string name="supportDevelopmentSummary">תמיכה בפיתוח ובעדכונים מתמשכים באמצעות קנה לי קפה</string>
     <string name="rate">דירוג</string>
     <string name="rateSummary">דירוג Stratum בחנות Google Play</string>
     <string name="viewGitHub">הצג ב-GitHub</string>

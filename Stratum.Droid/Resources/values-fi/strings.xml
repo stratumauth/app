@@ -44,8 +44,6 @@
     <string name="sortLock">Lukko</string>
     <string name="sortUnlock">Avaa</string>
     <string name="aboutSummary">Näytä sovellus- ja lisenssitiedot</string>
-    <string name="supportDevelopment">Tue kehitystä</string>
-    <string name="supportDevelopmentSummary">Tue jatkuvaa kehitystä ja päivityksiä \"Buy Me a Coffee\" -palvelulla</string>
     <string name="rate">Arvostele</string>
     <string name="rateSummary">Arvostele Stratum Google Play kaupassa</string>
     <string name="viewGitHub">Katso GitHubissa</string>

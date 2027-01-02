@@ -44,8 +44,6 @@
     <string name="sortLock">鎖</string>
     <string name="sortUnlock">解鎖</string>
     <string name="aboutSummary">查看關於和許可證信息</string>
-    <string name="supportDevelopment">支持開發</string>
-    <string name="supportDevelopmentSummary">給我買杯咖啡來支持日後的開發和更新吧！</string>
     <string name="rate">評分</string>
     <string name="rateSummary">在 Google Play 商店上為 Stratum 評分</string>
     <string name="viewGitHub">在 GitHub 上查看</string>

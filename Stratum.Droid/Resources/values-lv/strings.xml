@@ -44,8 +44,6 @@
     <string name="sortLock">Lock</string>
     <string name="sortUnlock">Atslēgt</string>
     <string name="aboutSummary">View about and license information</string>
-    <string name="supportDevelopment">Support development</string>
-    <string name="supportDevelopmentSummary">Support continued development and updates with Buy Me a Coffee</string>
     <string name="rate">Novērtēt</string>
     <string name="rateSummary">Dot vērtējumu Stratum Google Play veikalā</string>
     <string name="viewGitHub">View on GitHub</string>

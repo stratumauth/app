@@ -44,8 +44,6 @@
     <string name="sortLock">Vergrendelen</string>
     <string name="sortUnlock">Ontgrendelen</string>
     <string name="aboutSummary">Bekijk over en licentie informatie</string>
-    <string name="supportDevelopment">Ondersteun de ontwikkeling</string>
-    <string name="supportDevelopmentSummary">Ondersteun de verdere ontwikkeling en updates met Buy Me a Coffee</string>
     <string name="rate">Beoordelen</string>
     <string name="rateSummary">Beoordeel Stratum in de Google Play Store</string>
     <string name="viewGitHub">Bekijk op GitHub</string>

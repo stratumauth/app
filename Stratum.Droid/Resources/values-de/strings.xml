@@ -44,8 +44,6 @@
     <string name="sortLock">Sperren</string>
     <string name="sortUnlock">Entsperren</string>
     <string name="aboutSummary">Infos über die App und Lizenzen anzeigen</string>
-    <string name="supportDevelopment">Entwicklung unterstützen</string>
-    <string name="supportDevelopmentSummary">Unterstütze die weitere Entwicklung und Updates mit \"Buy Me a Coffee\"</string>
     <string name="rate">Bewerten</string>
     <string name="rateSummary">Bewerte Stratum im Google Play Store</string>
     <string name="viewGitHub">Auf GitHub anzeigen</string>
