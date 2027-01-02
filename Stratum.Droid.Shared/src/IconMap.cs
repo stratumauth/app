@@ -8,7 +8,7 @@ namespace Stratum.Droid.Shared
     // GENERATED CLASS, SHOULD NOT BE EDITED DIRECTLY
     public static class IconMap
     {
-        public static readonly IReadOnlyDictionary<string, int> Service = new Dictionary<string, int>(793)
+        public static readonly IReadOnlyDictionary<string, int> Service = new Dictionary<string, int>(797)
         {
             ["123formbuilder"] = Resource.Drawable.auth_123formbuilder,
             ["15five"] = Resource.Drawable.auth_15five,
@@ -537,6 +537,7 @@ namespace Stratum.Droid.Shared
             ["phrase"] = Resource.Drawable.auth_phrase,
             ["pihole"] = Resource.Drawable.auth_pihole,
             ["pinterest"] = Resource.Drawable.auth_pinterest,
+            ["pipedream"] = Resource.Drawable.auth_pipedream,
             ["pixelfed"] = Resource.Drawable.auth_pixelfed,
             ["pixieset"] = Resource.Drawable.auth_pixieset,
             ["pixiv"] = Resource.Drawable.auth_pixiv,
@@ -684,6 +685,8 @@ namespace Stratum.Droid.Shared
             ["tencentcloud"] = Resource.Drawable.auth_tencentcloud,
             ["termius"] = Resource.Drawable.auth_termius,
             ["tesla"] = Resource.Drawable.auth_tesla,
+            ["tfl"] = Resource.Drawable.auth_tfl,
+            ["themoviedb"] = Resource.Drawable.auth_themoviedb,
             ["therapynotes"] = Resource.Drawable.auth_therapynotes,
             ["thrivecart"] = Resource.Drawable.auth_thrivecart,
             ["tibia"] = Resource.Drawable.auth_tibia,
@@ -731,6 +734,7 @@ namespace Stratum.Droid.Shared
             ["upb"] = Resource.Drawable.auth_upb,
             ["updraft"] = Resource.Drawable.auth_updraft,
             ["uphold"] = Resource.Drawable.auth_uphold,
+            ["ups"] = Resource.Drawable.auth_ups,
             ["uptimekuma"] = Resource.Drawable.auth_uptimekuma,
             ["uptimerobot"] = Resource.Drawable.auth_uptimerobot,
             ["upwork"] = Resource.Drawable.auth_upwork,
