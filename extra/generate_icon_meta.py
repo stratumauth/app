@@ -10,6 +10,7 @@ import io
 import os
 
 from typing import TypedDict, get_type_hints, Optional
+from urllib.parse import urljoin
 
 import bs4
 import cairosvg
@@ -101,16 +102,10 @@ def _get_favicon_from_soup(base_url: str, soup: bs4.BeautifulSoup) -> Optional[s
             if href.startswith("data:"):
                 continue
 
-            if href.startswith("http"):
-                return href
-
             if href.startswith("www."):
                 return f"https://{href}"
 
-            if href.startswith("//"):
-                return f"https:{href}"
-
-            return base_url.rstrip("/") + "/" + href.lstrip("/")
+            return urljoin(base_url.rstrip("/") + "/", href)
 
     return None
 
@@ -158,6 +153,32 @@ def _get_image_hash(image_url: str) -> Optional[str]:
     return hashlib.md5(image.tobytes()).hexdigest()
 
 
+def _add_page_metadata(entry: MetadataEntry):
+    soup = _get_soup(entry["url"])
+
+    if entry["name"] is None:
+        entry["name"] = (
+            soup.title.text.replace("\n", "").strip()
+            if soup.title is not None
+            else None
+        )
+
+    if entry["image_url"] is None:
+        entry["image_url"] = _strip_query_string(
+            _get_favicon_from_soup(entry["url"], soup)
+        )
+        entry["image_hash"] = None
+
+
+def _use_default_favicon(entry: MetadataEntry):
+    image_url = urljoin(entry["url"], "/favicon.ico")
+    image_hash = _get_image_hash(image_url)
+
+    if image_hash is not None:
+        entry["image_url"] = image_url
+        entry["image_hash"] = image_hash
+
+
 def _enrich_metadata_entry(entry: MetadataEntry) -> MetadataEntry:
     if entry["url"] is not None:
         entry["url"] = entry["url"].rstrip("/")
@@ -171,23 +192,16 @@ def _enrich_metadata_entry(entry: MetadataEntry) -> MetadataEntry:
                 + "'"
             )
 
-            soup = _get_soup(entry["url"])
-
-            if entry["name"] is None:
-                entry["name"] = (
-                    soup.title.text.replace("\n", "").strip()
-                    if soup.title is not None
-                    else None
-                )
-
-            if entry["image_url"] is None:
-                entry["image_url"] = _strip_query_string(
-                    _get_favicon_from_soup(entry["url"], soup)
-                )
-                entry["image_hash"] = None
+            try:
+                _add_page_metadata(entry)
+            except Exception as e:
+                print(f"error: Failed to get page for icon '{entry['icon']}': {e}")
 
     if entry["image_url"] is not None and entry["image_hash"] is None:
         entry["image_hash"] = _get_image_hash(entry["image_url"])
+
+    if entry["url"] is not None and entry["image_hash"] is None:
+        _use_default_favicon(entry)
 
     return entry
 
@@ -229,6 +243,7 @@ def main():
 
     changed_icons = []
     not_found_icons = []
+    unchecked_icons = []
 
     for icon in icons:
         if icon not in current_metadata:
@@ -243,18 +258,21 @@ def main():
             try:
                 entry = _enrich_metadata_entry(current_metadata[icon])
             except Exception as e:
-                print(f"error: Failed to get metadata: {e}")
+                print(f"error: Failed to get metadata for icon '{icon}': {e}")
                 entry = current_metadata[icon]
 
         try:
             has_changed = _has_icon_changed(entry)
 
-            if has_changed is None:
+            if entry["image_hash"] is None:
+                unchecked_icons.append(icon)
+            elif has_changed is None:
                 not_found_icons.append(icon)
             elif has_changed:
                 changed_icons.append(icon)
         except Exception as e:
-            print(f"error: Failed to check for icon changes: {e}")
+            print(f"error: Failed to check icon '{icon}' for changes: {e}")
+            unchecked_icons.append(icon)
 
         new_metadata[icon] = entry
 
@@ -265,6 +283,9 @@ def main():
 
     for icon in not_found_icons:
         print(f"Icon '{icon}' not found, file probably moved")
+
+    for icon in unchecked_icons:
+        print(f"Icon '{icon}' could not be checked")
 
 
 if __name__ == "__main__":

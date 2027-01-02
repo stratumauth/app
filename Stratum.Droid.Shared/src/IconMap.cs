@@ -805,7 +805,7 @@ namespace Stratum.Droid.Shared
             ["zyxel"] = Resource.Drawable.auth_zyxel,
         }.AsReadOnly();
 
-        public static readonly IReadOnlyDictionary<string, int> ServiceDark = new Dictionary<string, int>(236)
+        public static readonly IReadOnlyDictionary<string, int> ServiceDark = new Dictionary<string, int>(235)
         {
             ["1password"] = Resource.Drawable.auth_1password_dark,
             ["3cx"] = Resource.Drawable.auth_3cx_dark,
@@ -846,7 +846,6 @@ namespace Stratum.Droid.Shared
             ["bugsnag"] = Resource.Drawable.auth_bugsnag_dark,
             ["buhl"] = Resource.Drawable.auth_buhl_dark,
             ["buymeacoffee"] = Resource.Drawable.auth_buymeacoffee_dark,
-            ["bybit"] = Resource.Drawable.auth_bybit_dark,
             ["caixa"] = Resource.Drawable.auth_caixa_dark,
             ["cal"] = Resource.Drawable.auth_cal_dark,
             ["callofduty"] = Resource.Drawable.auth_callofduty_dark,
