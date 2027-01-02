@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v4.3.1
         with:
           dotnet-version: '11'
 
@@ -52,10 +52,10 @@ jobs:
             args: wearos aab
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v4.3.1
         with:
           dotnet-version: '11'
 
@@ -85,12 +85,12 @@ jobs:
             --keystore-key-pass "$KEYSTORE_KEY_PASS"
 
       - name: Attest build provenance
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.2
         with:
           subject-path: out/*
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: ${{ matrix.artifact }}
           path: out/*
@@ -105,10 +105,10 @@ jobs:
       discussions: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Download APKs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           pattern: apk-*
           path: out
@@ -121,7 +121,7 @@ jobs:
           echo "CHANGELOG_PATH=$CHANGELOG_PATH" >> $GITHUB_ENV
 
       - name: Create release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           files: |
             out/com.stratumauth.app-arm64-v8a.fdroid.apk
@@ -138,7 +138,7 @@ jobs:
     needs: release
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Install F-Droid server
         run: |
@@ -160,7 +160,7 @@ jobs:
           chmod 600 "$GITHUB_WORKSPACE/fdroid/config.yml"
 
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: apk-android-fdroid
 
@@ -174,7 +174,7 @@ jobs:
           popd
 
       - name: Upload repo
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: fdroid-repo
           path: fdroid/repo
@@ -187,13 +187,13 @@ jobs:
     environment: fdroid
     steps:
       - name: Download repo
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: fdroid-repo
           path: fdroid/repo
 
       - name: Deploy with rsync
-        uses: burnett01/rsync-deployments@796cf0d5e4b535745ce49d7429f77cf39e25ef39 # 7.0.1
+        uses: burnett01/rsync-deployments@7.0.1
         with:
           switches: -avzr --delete
           path: "fdroid/repo"
