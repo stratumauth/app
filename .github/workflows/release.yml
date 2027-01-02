@@ -11,7 +11,28 @@ env:
 
 jobs:
   build:
+    name: build (${{ matrix.artifact }})
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - artifact: apk-android
+            args: android apk
+          - artifact: apk-android-fdroid
+            args: android apk --fdroid
+          - artifact: apk-android-fdroid-arm64
+            args: android apk --fdroid --runtime android-arm64
+          - artifact: aab-android
+            args: android aab
+          - artifact: apk-wearos
+            args: wearos apk
+          - artifact: aab-wearos
+            args: wearos aab
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,38 +49,36 @@ jobs:
         run: $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install platform-tools
 
       - name: Prepare keystore
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
         run: |
-          echo "${{ secrets.KEYSTORE }}" | base64 -d > "$GITHUB_WORKSPACE/keystore.jks"
+          echo "$KEYSTORE" | base64 -d > "$GITHUB_WORKSPACE/keystore.jks"
 
-      - name: Build Android APK
+      - name: Build
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEYSTORE_KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASS }}
         run: |
-          python extra/build.py android apk --branch "${{ github.ref_name }}" --keystore "$GITHUB_WORKSPACE/keystore.jks" --keystore-pass "${{ secrets.KEYSTORE_PASS }}" --keystore-alias "${{ secrets.KEYSTORE_ALIAS }}" --keystore-key-pass "${{ secrets.KEYSTORE_KEY_PASS }}"
+          python extra/build.py ${{ matrix.args }} \
+            --repo "$GITHUB_WORKSPACE" \
+            --keystore "$GITHUB_WORKSPACE/keystore.jks" \
+            --keystore-pass "$KEYSTORE_PASS" \
+            --keystore-alias "$KEYSTORE_ALIAS" \
+            --keystore-key-pass "$KEYSTORE_KEY_PASS"
 
-      - name: Build Android APK (F-Droid)
-        run: |
-          python extra/build.py android apk --branch "${{ github.ref_name }}" --fdroid --keystore "$GITHUB_WORKSPACE/keystore.jks" --keystore-pass "${{ secrets.KEYSTORE_PASS }}" --keystore-alias "${{ secrets.KEYSTORE_ALIAS }}" --keystore-key-pass "${{ secrets.KEYSTORE_KEY_PASS }}"
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: out/*
 
-      - name: Build Android APK (ARM64) (F-Droid)
-        run: |
-          python extra/build.py android apk --branch "${{ github.ref_name }}" --fdroid --runtime android-arm64 --keystore "$GITHUB_WORKSPACE/keystore.jks" --keystore-pass "${{ secrets.KEYSTORE_PASS }}" --keystore-alias "${{ secrets.KEYSTORE_ALIAS }}" --keystore-key-pass "${{ secrets.KEYSTORE_KEY_PASS }}"
-
-      - name: Build Android AAB
-        run: |
-          python extra/build.py android aab --branch "${{ github.ref_name }}" --keystore "$GITHUB_WORKSPACE/keystore.jks" --keystore-pass "${{ secrets.KEYSTORE_PASS }}" --keystore-alias "${{ secrets.KEYSTORE_ALIAS }}" --keystore-key-pass "${{ secrets.KEYSTORE_KEY_PASS }}"
-
-      - name: Build Wear OS APK
-        run: |
-          python extra/build.py wearos apk --branch "${{ github.ref_name }}" --keystore "$GITHUB_WORKSPACE/keystore.jks" --keystore-pass "${{ secrets.KEYSTORE_PASS }}" --keystore-alias "${{ secrets.KEYSTORE_ALIAS }}" --keystore-key-pass "${{ secrets.KEYSTORE_KEY_PASS }}"
-
-      - name: Build Wear OS AAB
-        run: |
-          python extra/build.py wearos aab --branch "${{ github.ref_name }}" --keystore "$GITHUB_WORKSPACE/keystore.jks" --keystore-pass "${{ secrets.KEYSTORE_PASS }}" --keystore-alias "${{ secrets.KEYSTORE_ALIAS }}" --keystore-key-pass "${{ secrets.KEYSTORE_KEY_PASS }}"
-
-      - name: Upload APK as artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Stratum (APK)
-          path: out/*.apk
+          name: ${{ matrix.artifact }}
+          path: out/*
+          if-no-files-found: error
+          overwrite: true
 
       - name: Upload AAB as artifact
         uses: actions/upload-artifact@v4
@@ -110,7 +129,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: "Stratum (APK)"
+          name: apk-android-fdroid
       
       - name: Update repo
         run: |

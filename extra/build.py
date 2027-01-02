@@ -174,6 +174,13 @@ def get_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--repo",
+        type=str,
+        help="Repository URL or path to clone from",
+        default=REPO,
+    )
+
+    parser.add_argument(
         "--branch", type=str, help="Branch to build from (uses default if not set)"
     )
 
@@ -234,7 +241,7 @@ def main():
         if args.branch is not None:
             git_command += ["-b", args.branch]
 
-        git_command += [REPO, build_dir]
+        git_command += [args.repo, build_dir]
         subprocess.run(git_command, check=True)
 
         adjust_csproj(build_dir, args)
