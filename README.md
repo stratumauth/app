@@ -26,6 +26,25 @@ SHA-1 digest: b6a100cefaf7f4bc7d0879d71ad36c555a8b850e
 MD5 digest: bb884532b0ee1b3f04dd9917409d5126
 ```
 
+### Build provenance
+
+Builds carry a signature that verifies that an artifact was built by this repository and hasn't been modified since. To verify that an artifact originates from this repo, use the following command:
+
+```
+gh attestation verify com.stratumauth.app.apk --repo stratumauth/app
+```
+
+You can also verify that the attestation is valid for a given release. Substitute `v1.X.X` with the version number.
+
+```
+gh attestation verify com.stratumauth.app.apk \
+  --repo stratumauth/app \
+  --signer-workflow stratumauth/app/.github/workflows/release.yml \
+  --source-ref refs/tags/v1.X.X
+```
+
+For more information, view the [GitHub CLI documentation](https://cli.github.com/manual/gh_attestation_verify).
+
 ## Support development ❤️
 [<img alt="Buy Me a Coffee" height="100" src="./doc/buymeacoffee.png">](https://www.buymeacoffee.com/jamiemh)
 
