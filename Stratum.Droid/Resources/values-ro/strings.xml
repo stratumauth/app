@@ -44,8 +44,6 @@
     <string name="sortLock">Blocare</string>
     <string name="sortUnlock">Deblocare</string>
     <string name="aboutSummary">Vizualizare informații despre și licență</string>
-    <string name="supportDevelopment">Susține dezvoltarea</string>
-    <string name="supportDevelopmentSummary">Susține dezvoltarea continuă și actualizările făcând cinste cu o cafea</string>
     <string name="rate">Evaluează</string>
     <string name="rateSummary">Evaluează Stratum în magazinul Google Play</string>
     <string name="viewGitHub">Vezi pe GitHub</string>

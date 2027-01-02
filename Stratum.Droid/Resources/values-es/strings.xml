@@ -44,8 +44,6 @@
     <string name="sortLock">Bloquear</string>
     <string name="sortUnlock">Desbloquear</string>
     <string name="aboutSummary">Ver información de Aplicación y Licencias</string>
-    <string name="supportDevelopment">Apoyar el desarrollo</string>
-    <string name="supportDevelopmentSummary">Apoya el desarrollo continuo y las actualizaciones comprándome una taza de café</string>
     <string name="rate">Valorar</string>
     <string name="rateSummary">Valora Stratum en la tienda Google Play</string>
     <string name="viewGitHub">Ver en GitHub</string>

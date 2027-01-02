@@ -44,8 +44,6 @@
     <string name="sortLock">Låsa upp</string>
     <string name="sortUnlock">Lås upp</string>
     <string name="aboutSummary">Visa information om appen och licenser</string>
-    <string name="supportDevelopment">Stöd utvecklingen</string>
-    <string name="supportDevelopmentSummary">Stöd fortsatt utveckling och uppdateringar med Buy Me a Coffee</string>
     <string name="rate">Betygsätt</string>
     <string name="rateSummary">Betygsätt Stratum i Google Play-butiken</string>
     <string name="viewGitHub">Visa på GitHub</string>

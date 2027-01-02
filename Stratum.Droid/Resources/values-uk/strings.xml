@@ -44,8 +44,6 @@
     <string name="sortLock">Заблокувати</string>
     <string name="sortUnlock">Розблокувати</string>
     <string name="aboutSummary">Інформація про застосунок та ліцензії</string>
-    <string name="supportDevelopment">Підтримати розробку</string>
-    <string name="supportDevelopmentSummary">Підтримайте сталу розробку та оновлення цього застосунку через Buy Me Coffee</string>
     <string name="rate">Оцінити</string>
     <string name="rateSummary">Поставте оцінку Stratum у Google Play</string>
     <string name="viewGitHub">Переглянути на GitHub</string>

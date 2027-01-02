@@ -44,8 +44,6 @@
     <string name="sortLock">Kilidini aç</string>
     <string name="sortUnlock">Kilidi Aç</string>
     <string name="aboutSummary">Hakkında ve lisans bilgilerini görüntüleyin</string>
-    <string name="supportDevelopment">Geliştirmeyi destekle</string>
-    <string name="supportDevelopmentSummary">Bana bir Kahve al ile sürekli geliştirmeyi ve güncellemeleri destekleyin</string>
     <string name="rate">Değerlendir</string>
     <string name="rateSummary">Google Play mağazasında Stratum\'yu değerlendirin</string>
     <string name="viewGitHub">GitHub\'da görüntüle</string>

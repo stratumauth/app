@@ -44,8 +44,6 @@
     <string name="sortLock">Lås</string>
     <string name="sortUnlock">Lås op</string>
     <string name="aboutSummary">Se om og licensoplysninger</string>
-    <string name="supportDevelopment">Støt udviklingen</string>
-    <string name="supportDevelopmentSummary">Støt op om fortsat udvikling og opdateringer med Buy Me a Coffee</string>
     <string name="rate">Bedøm</string>
     <string name="rateSummary">Bedøm Stratum på Google Play butik</string>
     <string name="viewGitHub">Se på GitHub</string>

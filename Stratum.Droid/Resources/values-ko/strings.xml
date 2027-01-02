@@ -44,8 +44,6 @@
     <string name="sortLock">잠그기</string>
     <string name="sortUnlock">잠금 해제</string>
     <string name="aboutSummary">앱 및 라이선스 정보 보기</string>
-    <string name="supportDevelopment">개발 지원</string>
-    <string name="supportDevelopmentSummary">Buy Me a Coffee로 지속적인 개발과 업데이트를 지원해주세요</string>
     <string name="rate">평가</string>
     <string name="rateSummary">Google Play 스토어에서 Stratum를 평가해주세요</string>
     <string name="viewGitHub">GitHub에서 보기</string>

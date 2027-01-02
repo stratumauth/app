@@ -44,8 +44,6 @@
     <string name="sortLock">Lock</string>
     <string name="sortUnlock">ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
     <string name="aboutSummary">ಅಪ್ಲಿಕೇಶನ್ ಮತ್ತು ಪರವಾನಗಿ ಮಾಹಿತಿಯ ಬಗ್ಗೆ ವೀಕ್ಷಿಸಿ</string>
-    <string name="supportDevelopment">ಅಭಿವೃದ್ದಿಗೆ ಬೆಂಬಲಿಸಿ</string>
-    <string name="supportDevelopmentSummary">Buy Me a Coffee ಯೊಂದಿಗೆ ನಿರಂತರ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ನವೀಕರಣಗಳನ್ನು ಬೆಂಬಲಿಸಿ</string>
     <string name="rate">ರೇಟ್ ಮಾಡಿ</string>
     <string name="rateSummary">Google Play ಸ್ಟೋರ್‌ನಲ್ಲಿ Stratum ಅನ್ನು ರೇಟ್ ಮಾಡಿ</string>
     <string name="viewGitHub">GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ</string>

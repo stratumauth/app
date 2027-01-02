@@ -44,8 +44,6 @@
     <string name="sortLock">Mở khóa</string>
     <string name="sortUnlock">Mở khóa</string>
     <string name="aboutSummary">Xem thông tin giới thiệu và giấy phép</string>
-    <string name="supportDevelopment">Ủng hộ nhà phát triển</string>
-    <string name="supportDevelopmentSummary">Hỗ trợ tiếp tục phát triển và cập nhật ứng dụng bằng Buy Me a Coffee</string>
     <string name="rate">Đánh giá</string>
     <string name="rateSummary">Đánh giá Stratum trên Cửa hàng Play</string>
     <string name="viewGitHub">Xem trên GitHub</string>

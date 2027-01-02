@@ -44,8 +44,6 @@
     <string name="sortLock">Zárolás</string>
     <string name="sortUnlock">Feloldás</string>
     <string name="aboutSummary">Információk és licencinformációk megtekintése</string>
-    <string name="supportDevelopment">Támogassa a fejlesztést</string>
-    <string name="supportDevelopmentSummary">Támogassa a folyamatos fejlesztést és frissítéseket a Buy Me a Coffee szolgáltatással</string>
     <string name="rate">Értékelés</string>
     <string name="rateSummary">Értékelje az Stratum-t a Google Play Áruházban</string>
     <string name="viewGitHub">Megtekintés a GitHubon</string>

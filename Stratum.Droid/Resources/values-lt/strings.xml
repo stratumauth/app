@@ -44,8 +44,6 @@
     <string name="sortLock">Užrakinti</string>
     <string name="sortUnlock">Atrakinti</string>
     <string name="aboutSummary">Peržiūrėti programėlės ir licencijos informaciją</string>
-    <string name="supportDevelopment">Paremti programėlės kūrimą</string>
-    <string name="supportDevelopmentSummary">Paremkite tolimesnę programėlės kūrimą ir naujinimus su „Buy Me a Coffee“ platforma</string>
     <string name="rate">Įvertinti</string>
     <string name="rateSummary">Įvertinkite „Stratum“ „Google Play“ parduotuvėje</string>
     <string name="viewGitHub">Žiūrėti per „GitHub“</string>
