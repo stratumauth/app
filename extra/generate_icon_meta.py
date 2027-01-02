@@ -205,6 +205,10 @@ def _has_icon_changed(entry: MetadataEntry) -> Optional[bool]:
     )
 
     latest_hash = _get_image_hash(entry["image_url"])
+
+    if latest_hash is None:
+        return None
+
     return entry["image_hash"] != latest_hash
 
 
