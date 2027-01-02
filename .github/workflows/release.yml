@@ -10,6 +10,19 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11'
+
+      - name: Run tests
+        run: dotnet test --configuration "$CONFIGURATION" Stratum.Test/Stratum.Test.csproj
   build:
     name: build (${{ matrix.artifact }})
     runs-on: ubuntu-latest
