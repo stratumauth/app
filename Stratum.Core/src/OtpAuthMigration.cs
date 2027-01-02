@@ -47,7 +47,7 @@ namespace Stratum.Core
         [ProtoContract]
         public class MigrationAuthenticator
         {
-            [ProtoMember(1)]
+            [ProtoMember(1, OverwriteList = true)]
             public byte[] Secret { get; set; }
 
             [ProtoMember(2)]

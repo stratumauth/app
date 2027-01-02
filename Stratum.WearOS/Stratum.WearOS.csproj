@@ -26,9 +26,9 @@
         <AndroidLinkTool>r8</AndroidLinkTool>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Autofac" Version="9.3.4" />
-        <PackageReference Include="DotNext.Threading" Version="6.11.1" />
-        <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100-rc.3.26522.148">
+        <PackageReference Include="Autofac" Version="10.1.0" />
+        <PackageReference Include="DotNext.Threading" Version="6.18.1" />
+        <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101">
             <PrivateAssets>all</PrivateAssets>
         </PackageReference>
         <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.3" />
@@ -39,7 +39,7 @@
         <PackageReference Include="Xamarin.AndroidX.Wear.Tiles" Version="1.6.2" />
         <PackageReference Include="Xamarin.AndroidX.Wear.Tiles.Material" Version="1.6.2" />
         <PackageReference Include="Xamarin.Google.Android.Material" Version="1.14.0.6" />
-        <PackageReference Include="Xamarin.GooglePlayServices.Wearable" Version="120.0.1.2" />
+        <PackageReference Include="Xamarin.GooglePlayServices.Wearable" Version="120.0.1.3" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\Stratum.Droid.Shared\Stratum.Droid.Shared.csproj" />

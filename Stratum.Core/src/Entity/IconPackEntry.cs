@@ -20,7 +20,7 @@ namespace Stratum.Core.Entity
         [Column("name")]
         public string Name { get; set; }
 
-        [ProtoMember(2)]
+        [ProtoMember(2, OverwriteList = true)]
         [Column("data")]
         public byte[] Data { get; set; }
     }
